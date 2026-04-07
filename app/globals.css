@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f3f7ff;
+  --surface: #ffffff;
+  --surface-2: #f8faff;
+  --ink: #1f2d3d;
+  --muted: #5a6b80;
+  --primary: #1f6feb;
+  --primary-strong: #1a5ecc;
+  --accent: #0ea5a4;
+  --danger: #ac3238;
+  --ring: #1f6feb;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+}
+
+.page-atmosphere {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(31, 111, 235, 0.14), transparent 35%),
+    radial-gradient(circle at 80% 5%, rgba(14, 165, 164, 0.16), transparent 38%),
+    linear-gradient(160deg, #f3f7ff 0%, #eef5ff 45%, #f8fbff 100%);
+}
+
+.panel {
+  background: color-mix(in srgb, var(--surface) 95%, white 5%);
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent 90%);
+  border-radius: 1.1rem;
+  box-shadow: 0 12px 34px rgba(31, 58, 105, 0.08);
+}
+
+.title-font {
+  font-family: var(--font-title), "Trebuchet MS", sans-serif;
+}
+
+.mono-font {
+  font-family: var(--font-mono), Consolas, monospace;
+}
+
+.input-field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent 84%);
+  background: color-mix(in srgb, var(--surface-2) 95%, white 5%);
+  color: var(--ink);
+  padding: 0.72rem 0.95rem;
+  font-size: 0.95rem;
+  line-height: 1.35rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent 70%);
+}
+
+.btn {
+  border-radius: 0.75rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 120ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(130deg, var(--primary), var(--primary-strong));
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(31, 111, 235, 0.28);
+}
+
+.btn-secondary {
+  background: color-mix(in srgb, var(--surface-2) 92%, white 8%);
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent 84%);
+  color: var(--ink);
+}
+
+.btn-soft-accent {
+  background: color-mix(in srgb, var(--accent) 18%, white 82%);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, white 62%);
+  color: color-mix(in srgb, var(--accent) 70%, #0f172a 30%);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.soft-card {
+  border-radius: 0.9rem;
+  border: 1px solid rgba(31, 58, 105, 0.1);
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.step-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 12%, white 88%);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.fade-in-up {
+  animation: fadeInUp 450ms ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
